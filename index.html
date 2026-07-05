@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tömeg és sűrűség – lépésenként</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial;background:#f1f4fa;color:#20283a}
+header{background:linear-gradient(135deg,#244fd6,#6236c7);color:white;padding:24px 20px}
+header h1{margin:0;font-size:28px} header p{margin:8px 0 0;opacity:.9}
+main{max-width:760px;margin:auto;padding:18px}.card{background:white;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20306018}
+.badge{display:inline-block;background:#e8eeff;color:#244fd6;border-radius:999px;padding:7px 11px;font-weight:800}
+h2{font-size:25px;line-height:1.35}.bar{height:10px;background:#e2e7f1;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#3159d9;width:0}
+.step{border-left:5px solid #3159d9;background:#fafbff;padding:18px;margin:15px 0;border-radius:0 15px 15px 0}
+.done{border-left-color:#1b9b61}.done .work{display:block}.work{font-size:20px;font-weight:750}
+label{font-weight:800;display:block;margin:8px 0}input,select{font-size:20px;padding:14px;border:3px solid #b9c3d5;border-radius:14px;width:100%;background:white}
+.row{display:flex;gap:10px;align-items:center}.row input{flex:1}.unit{font-weight:800;min-width:70px}
+button{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:850;margin-top:12px;background:#3159d9;color:white}
+button.secondary{background:#e8ecf5;color:#273044;margin-left:7px}.msg{margin-top:12px;padding:13px;border-radius:12px;font-weight:700;display:none}
+.ok{display:block;background:#e4f7ed;color:#116a42}.bad{display:block;background:#ffe9e9;color:#a52b2b}.hint{display:block;background:#fff4d9;color:#765200}
+.formula{font-size:28px;text-align:center;font-weight:900;background:#eef2ff;padding:16px;border-radius:15px}
+.small{font-size:14px;color:#687084}.score{font-size:22px;font-weight:900}
+</style><style>
+#course section{display:none;background:white;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20306018}#course section.on{display:block}
+#course .note{background:#eaf3ff;border-left:5px solid #3159d9;padding:14px;border-radius:0 14px 14px 0;margin:15px 0;font-size:18px}
+#course .visual,.formula2{font-size:22px;font-weight:850;text-align:center;background:#f3f6ff;padding:18px;border-radius:15px;margin:15px 0}
+#course table{width:100%;border-collapse:collapse;margin:15px 0}#course th,#course td{border:1px solid #ccd6e5;padding:8px;text-align:center}#course th{background:#edf3fb}
+.quiz{background:#fafbff;border:2px solid #e0e6f0;border-radius:15px;padding:15px;margin-top:16px}.quiz button{margin-right:6px}.quiz input{margin-top:10px}.feedback{padding:12px;border-radius:11px;margin-top:10px;font-weight:800}.fbok{background:#e4f7ed;color:#116a42}.fbbad{background:#ffe9e9;color:#a52b2b}.fbhint{background:#fff4d9;color:#765200}
+.courseNav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.courseNav button{flex:1}.courseProgress{position:sticky;top:0;z-index:8;background:#f1f4fa;padding:10px 0}.courseProgress b{display:block;margin-bottom:6px}
+</style></head><body><header><h1>⚖️ A tömeg mérése és a sűrűség</h1><p>Az alapfogalmaktól a számításokig</p></header>
+<main id="courseWrap"><div class="courseProgress"><b id="courseCount"></b><div class="bar"><i id="courseBar"></i></div></div><div id="course">
+<section><h2>1. A tömeg</h2><div class="note"><b>A tömeg</b> a testek egyik jellemzője. Jele: <b>m</b>, mértékegysége: <b>kg</b>.</div><div class="visual">⚖️ Egyenlő karú mérlegnél a nagyobb tömegű oldal süllyed le.</div><div class="quiz" data-answer="m"><b>Melyik a tömeg jele?</b><button>V</button><button>m</button><button>ρ</button></div></section>
+<section><h2>2. Tömeg-mértékegységek</h2><div class="formula2">1 t = 1000 kg<br>1 kg = 100 dkg = 1000 g<br>1 dkg = 10 g</div><div class="quiz" data-answer="3500"><b>3,5 kg hány gramm?</b><input inputmode="decimal"><button class="check">Ellenőrzés</button></div></section>
+<section><h2>3. A térfogat</h2><div class="note">A sűrűséghez két adat kell: <b>tömeg (m)</b> és <b>térfogat (V)</b>. A térfogat gyakori mértékegysége a cm³ és a m³.</div><div class="quiz" data-answer="térfogat"><b>Mi mutatja meg, mekkora helyet foglal el a test?</b><button>tömeg</button><button>térfogat</button></div></section>
+<section><h2>4. Azonos anyagú testek</h2><table><tr><th>Alumínium</th><th>Kicsi</th><th>Közepes</th><th>Nagy</th></tr><tr><td>Tömeg</td><td>27 g</td><td>54 g</td><td>81 g</td></tr><tr><td>Térfogat</td><td>10 cm³</td><td>20 cm³</td><td>30 cm³</td></tr></table><div class="note">Azonos anyagnál a tömeg és a térfogat együtt változik; a hányadosuk állandó.</div><div class="quiz" data-answer="81"><b>Mennyi a 30 cm³-es hasáb tömege?</b><input><button class="check">Ellenőrzés</button></div></section>
+<section><h2>5. Különböző anyagok</h2><table><tr><th>Anyag</th><th>Fa</th><th>Alumínium</th><th>Réz</th><th>Vas</th></tr><tr><td>30 cm³ tömege</td><td>20 g</td><td>81 g</td><td>260 g</td><td>240 g</td></tr></table><div class="note">Azonos térfogat mellett a különböző anyagok tömege eltérő.</div><div class="quiz" data-answer="réz"><b>Melyik a legsűrűbb?</b><button>fa</button><button>réz</button><button>vas</button></div></section>
+<section><h2>6. A sűrűség</h2><div class="formula2">ρ = m ÷ V</div><div class="note">A sűrűség a tömeg és a térfogat hányadosa. Jele: <b>ρ</b> (ró). Mértékegysége: <b>g/cm³</b> vagy <b>kg/m³</b>.</div><div class="quiz" data-answer="ρ = m / V"><b>Melyik képlet helyes?</b><button>ρ = m / V</button><button>ρ = V / m</button></div></section>
+<section><h2>7. Sűrűségtáblázat</h2><table><tr><th>Anyag</th><th>g/cm³</th></tr><tr><td>Víz</td><td>1</td></tr><tr><td>Alumínium</td><td>2,7</td></tr><tr><td>Vas</td><td>7,8</td></tr><tr><td>Vörösréz</td><td>8,9</td></tr></table><div class="note">A 2,7 g/cm³ azt jelenti: <b>1 cm³ alumínium tömege 2,7 g</b>.</div><div class="quiz" data-answer="1"><b>1 cm³ víz tömege hány gramm?</b><input><button class="check">Ellenőrzés</button></div></section>
+<section><h2>8. Átlagsűrűség</h2><div class="visual">🔨 vas fej + fa nyél → átlagsűrűség</div><div class="note">Többféle anyagból álló testnél a teljes tömeg és a teljes térfogat hányadosa az átlagsűrűség.</div><div class="quiz" data-answer="nem"><b>Megváltozik a rostos üdítő átlagsűrűsége attól, hogy felkavarjuk?</b><button>igen</button><button>nem</button></div></section>
+<section><h2>9. Számítások</h2><div class="note"><b>Mindig ugyanaz a menet:</b> adatok → keresett mennyiség → képlet → behelyettesítés → számolás → mértékegység → válasz.</div><button id="startCalc">Jöhetnek a számítások →</button></section>
+</div></main>
+<div id="oldApp" style="display:none">
+<header><h1>⚖️ Tömeg és sűrűség</h1><p>Számolás lépésenként – nem csak a végeredmény számít</p></header>
+<main>
+<div class="card">
+<span class="badge" id="kind"></span><h2 id="question"></h2>
+<div class="bar"><i id="progress"></i></div><p class="small">Lépésenkénti megoldás</p>
+</div>
+<div class="card" id="steps"></div>
+<div class="card"><div class="score">Pont: <span id="score">0</span></div><button onclick="newTask()">🎲 Új feladat</button></div>
+</main>
+<script>
+const materials=[
+["alumínium",2.7,"g/cm³"],["vas",7.8,"g/cm³"],["vörösréz",8.9,"g/cm³"],
+["üveg",2.6,"g/cm³"],["tölgyfa",0.8,"g/cm³"],["jég",0.9,"g/cm³"],["víz",1,"g/cm³"]
+];
+let task,stage=0,score=0,tries=0;
+const E=id=>document.getElementById(id);
+function nice(n){return Number.isInteger(n)?String(n):String(Math.round(n*1000)/1000).replace(".",",")}
+function parse(s){return Number(String(s).trim().replace(",","."))}
+function makeTask(){
+ let type=Math.floor(Math.random()*5);
+ if(type===0){let [mat,rho,u]=materials[Math.floor(Math.random()*materials.length)], V=[10,20,30,40,50][Math.floor(Math.random()*5)];
+ return {kind:"Sűrűség kiszámítása",q:`Egy ${mat}ból készült test tömege ${nice(rho*V)} g, térfogata ${V} cm³. Mekkora a sűrűsége?`,
+ given:[`m = ${nice(rho*V)} g`,`V = ${V} cm³`], formula:"ρ = m / V", subst:`ρ = ${nice(rho*V)} / ${V}`, calc:rho, unit:"g/cm³", answer:`A test sűrűsége ${nice(rho)} g/cm³.`};}
+ if(type===1){let [mat,rho]=materials[Math.floor(Math.random()*materials.length)], V=[10,20,30,40][Math.floor(Math.random()*4)];
+ return {kind:"Tömeg kiszámítása",q:`Egy ${mat}ból készült test térfogata ${V} cm³. Az anyag sűrűsége ${nice(rho)} g/cm³. Mekkora a test tömege?`,
+ given:[`ρ = ${nice(rho)} g/cm³`,`V = ${V} cm³`], formula:"m = ρ · V", subst:`m = ${nice(rho)} · ${V}`, calc:rho*V, unit:"g", answer:`A test tömege ${nice(rho*V)} g.`};}
+ if(type===2){let [mat,rho]=materials[Math.floor(Math.random()*materials.length)], V=[10,20,30,40][Math.floor(Math.random()*4)], m=rho*V;
+ return {kind:"Térfogat kiszámítása",q:`Egy ${mat}ból készült test tömege ${nice(m)} g. Az anyag sűrűsége ${nice(rho)} g/cm³. Mekkora a térfogata?`,
+ given:[`m = ${nice(m)} g`,`ρ = ${nice(rho)} g/cm³`], formula:"V = m / ρ", subst:`V = ${nice(m)} / ${nice(rho)}`, calc:V, unit:"cm³", answer:`A test térfogata ${V} cm³.`};}
+ if(type===3){let kg=[2.5,4.2,7.5,12.8][Math.floor(Math.random()*4)];
+ return {kind:"Mértékegység-átváltás",q:`Váltsd át: ${nice(kg)} kg hány gramm?`,
+ given:[`1 kg = 1000 g`], formula:"g = kg · 1000", subst:`g = ${nice(kg)} · 1000`, calc:kg*1000, unit:"g", answer:`${nice(kg)} kg = ${nice(kg*1000)} g.`};}
+ let [a,ra]=materials[Math.floor(Math.random()*materials.length)], [b,rb]=materials[Math.floor(Math.random()*materials.length)];
+ while(a===b){[b,rb]=materials[Math.floor(Math.random()*materials.length)]}
+ return {kind:"Összehasonlítás",q:`Két test térfogata egyenlő. Az egyik ${a}ból, a másik ${b}ból készült. Melyiknek nagyobb a tömege?`,
+ compare:true,given:[`${a}: ρ = ${nice(ra)} g/cm³`,`${b}: ρ = ${nice(rb)} g/cm³`], options:[a,b], calc:ra>rb?a:b,
+ formula:"Azonos térfogatnál a nagyobb sűrűségű test tömege nagyobb.",answer:`A ${ra>rb?a:b} tömege nagyobb.`}
+}
+function newTask(){task=makeTask();stage=0;tries=0;E("kind").textContent=task.kind;E("question").textContent=task.q;render()}
+function render(){
+ E("progress").style.width=(stage/5*100)+"%"; let s="";
+ if(stage>0)s+=done("1. Adatok kigyűjtése",task.given.join("<br>"));
+ else s+=active("1. Gyűjtsd ki az adatokat!","given");
+ if(stage>1)s+=done("2. Képlet kiválasztása",task.formula);
+ else if(stage===1)s+=active("2. Válaszd ki a megfelelő összefüggést!","formula");
+ if(!task.compare){
+  if(stage>2)s+=done("3. Behelyettesítés",task.subst);
+  else if(stage===2)s+=active("3. Helyettesítsd be az adatokat!","subst");
+  if(stage>3)s+=done("4. Számolás",`Eredmény: ${nice(task.calc)} ${task.unit}`);
+  else if(stage===3)s+=active("4. Végezd el a számítást!","calc");
+ } else {
+  if(stage>2)s+=done("3. Következtetés",task.answer);
+  else if(stage===2)s+=active("3. Hasonlítsd össze a sűrűségeket!","compare");
+ }
+ if(stage>=4 || (task.compare&&stage>=3)) s+=done("✓ Válasz",task.answer);
+ E("steps").innerHTML=s;
+}
+function done(title,body){return `<div class="step done"><label>✓ ${title}</label><div class="work">${body}</div></div>`}
+function active(title,type){
+ let c=`<div class="step"><h2>${title}</h2>`;
+ if(type==="given") c+=`<p>Mely adatok szükségesek?</p>${task.given.map((x,i)=>`<label><input type="checkbox" id="g${i}"> ${x}</label>`).join("")}`;
+ if(type==="formula"){
+  let opts=task.compare?["ρ = m / V","m = ρ · V",task.formula]:["ρ = m / V","m = ρ · V","V = m / ρ","g = kg · 1000"];
+  opts=[...new Set(opts)].sort(()=>Math.random()-.5); c+=`<select id="inp"><option value="">Válassz!</option>${opts.map(x=>`<option>${x}</option>`).join("")}</select>`;
+ }
+ if(type==="subst")c+=`<input id="inp" placeholder="pl. ρ = 54 / 20">`;
+ if(type==="calc")c+=`<div class="row"><input id="inp" inputmode="decimal" placeholder="eredmény"><span class="unit">${task.unit}</span></div>`;
+ if(type==="compare")c+=`<select id="inp"><option value="">Válassz!</option>${task.options.map(x=>`<option>${x}</option>`).join("")}</select>`;
+ c+=`<button onclick="check('${type}')">Ellenőrzés</button><button class="secondary" onclick="hint('${type}')">Tipp</button><div id="msg" class="msg"></div></div>`;return c;
+}
+function norm(s){return String(s).toLowerCase().replace(/\s/g,"").replace(/×/g,"·").replace(",",".")}
+function check(type){
+ let ok=false;
+ if(type==="given")ok=task.given.every((_,i)=>E("g"+i).checked);
+ else if(type==="formula")ok=norm(E("inp").value)===norm(task.formula);
+ else if(type==="subst")ok=norm(E("inp").value)===norm(task.subst);
+ else if(type==="calc")ok=Math.abs(parse(E("inp").value)-task.calc)<0.001;
+ else if(type==="compare")ok=E("inp").value===task.calc;
+ if(ok){score++;E("score").textContent=score;stage++;tries=0;render()}
+ else{tries++;let m=E("msg");m.className="msg bad";m.textContent=tries===1?"Még nem jó. Nézd meg újra az adatokat és a mértékegységeket!":"Nem engedlek elakadni: nyomd meg a Tipp gombot, megmutatom a következő lépést."}
+}
+function hint(type){
+ let text={given:"Jelöld be az összes megadott fizikai mennyiséget.",formula:`A szükséges összefüggés: ${task.formula}`,
+ subst:`Így helyettesíts be: ${task.subst}`,calc:`A művelet eredménye: ${nice(task.calc)} ${task.unit}`,
+ compare:`A nagyobb sűrűségű anyagot keresd: ${task.calc}.`}[type];
+ let m=E("msg");m.className="msg hint";m.textContent=text;
+}
+newTask();
+</script></div><script>
+let sec=0,helpCount=new WeakMap();const sols=[
+["A tömeg szót keresd.","A helyes jel kis latin betű.","Teljes megoldás: m."],
+["1 kg = 1000 g.","3,5 × 1000.","Teljes megoldás: 3500 g."],
+["Azt keressük, mekkora helyet foglal el.","Jele V.","Teljes megoldás: térfogat."],
+["Olvasd le a 30 cm³-es oszlopot.","A legnagyobb hasáb.","Teljes megoldás: 81 g."],
+["A térfogat azonos, a legnagyobb tömeget keresd.","A legnagyobb adat 260 g.","Teljes megoldás: réz."],
+["A definíció: tömeg osztva térfogattal.","A számlálóban m áll.","Teljes megoldás: ρ = m / V."],
+["A g/cm³ azt mutatja, hány gramm 1 cm³.","A víznél az érték 1.","Teljes megoldás: 1 g."],
+["A felkavarás nem változtatja meg a teljes tömeget vagy térfogatot.","Csak az összetevők helyzete változik.","Teljes megoldás: nem."]
+];
+function drawCourse(){let ss=[...document.querySelectorAll("#course section")];ss.forEach((x,i)=>x.classList.toggle("on",i===sec));document.getElementById("courseCount").textContent=(sec+1)+" / "+ss.length;document.getElementById("courseBar").style.width=((sec+1)/ss.length*100)+"%";ss[sec].querySelectorAll(".courseNav").forEach(x=>x.remove());let n=document.createElement("div");n.className="courseNav";n.innerHTML=`<button class="secondary" ${sec===0?"disabled":""} onclick="sec--;drawCourse()">← Vissza</button><button onclick="${sec===ss.length-1?"showCalc()":"sec++;drawCourse()"}">${sec===ss.length-1?"Számítások →":"Tovább →"}</button>`;ss[sec].appendChild(n);window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".quiz").forEach((q,idx)=>{q.querySelectorAll("button:not(.check)").forEach(b=>b.onclick=()=>checkQ(q,b.textContent.trim()));let hb=document.createElement("button");hb.className="secondary";hb.textContent="💡 Segítség / megoldás";hb.onclick=()=>{let n=helpCount.get(hb)||0;n=Math.min(n,sols[idx].length-1);feedback(q,sols[idx][n],"fbhint");helpCount.set(hb,n+1)};q.appendChild(hb);let c=q.querySelector(".check");if(c)c.onclick=()=>checkQ(q,q.querySelector("input").value.trim().replace(",","."))});
+function norm(v){return String(v).toLowerCase().replace(/,/g,".").replace(/[×xX·⋅]/g,"*").replace(/[÷:]/g,"/").replace(/\s+/g,"").trim()}
+function checkQ(q,v){let ok=norm(v)===norm(q.dataset.answer);feedback(q,ok?"✓ Helyes!":"Még nem jó. Próbáld újra, vagy kérj segítséget.",ok?"fbok":"fbbad")}
+function feedback(q,t,c){let f=q.querySelector(".feedback")||document.createElement("div");f.className="feedback "+c;f.textContent=t;if(!f.parentNode)q.appendChild(f)}
+function showCalc(){document.getElementById("courseWrap").style.display="none";document.getElementById("oldApp").style.display="block";newTask();window.scrollTo(0,0)}
+document.getElementById("startCalc").onclick=showCalc;drawCourse();
+</script></body></html>
